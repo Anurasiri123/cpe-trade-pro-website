@@ -107,7 +107,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <article class="prose">
 
       <h2 id="current">Current release checksums</h2>
-      <p>Android is <strong>v6.3.2</strong> (faster scans + installs on Android 5.0 and up, including old Samsung J2); Windows, macOS and iPhone are <strong>v6.3.0</strong>. The download links on this site point at the same files on our <a href="https://github.com/Anurasiri123/cpe-trade-pro-website/releases" target="_blank" rel="noopener">GitHub releases page</a>.</p>
+      <p>All builds are <strong>v6.5.0</strong> (exchange-side stop-loss on every exchange, Spot included, with a TP1 +25% stop ratchet and trailing). The download links on this site point at the same files on our <a href="https://github.com/Anurasiri123/cpe-trade-pro-website/releases" target="_blank" rel="noopener">GitHub releases page</a>.</p>
 
       <div class="callout info">
         <span class="co-ico">🔢</span>
@@ -119,38 +119,38 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
       <h3>Windows installer</h3>
       <ul>
-        <li><strong>File:</strong> CPE-Trade-Pro-Setup-6.3.0.exe</li>
-        <li><strong>Size:</strong> 84,449,883 bytes (80.53 MB)</li>
+        <li><strong>File:</strong> CPE-Trade-Pro-Setup-6.5.0.exe</li>
+        <li><strong>Size:</strong> 84,468,291 bytes (80.56 MB)</li>
       </ul>
-      <pre><code>F3A44792E9446B10BA7A9A52D35B8B50D47904269A5E5B8CBE04947FC7713989</code></pre>
+      <pre><code>20ED5365AE9778455BA948BC0F84729B48BF9F0302D8EF71EED1E5E8AEB672BF</code></pre>
 
       <h3>macOS — Intel (x64)</h3>
       <ul>
-        <li><strong>File:</strong> CPE-Trade-Pro-6.3.0-x64.dmg</li>
-        <li><strong>Size:</strong> 111,022,748 bytes (105.86 MB)</li>
+        <li><strong>File:</strong> CPE-Trade-Pro-6.5.0-x64.dmg</li>
+        <li><strong>Size:</strong> 111,024,264 bytes (105.88 MB)</li>
       </ul>
-      <pre><code>E8E6B5135C2BB28DE389AA15538565DE74BEC3EB30B0D50E33A5F46495DBF756</code></pre>
+      <pre><code>E654D92853AB75E204863BF00A62BE342214B3B6BA5261A69E141B93B72098E8</code></pre>
 
       <h3>macOS — Apple Silicon (arm64)</h3>
       <ul>
-        <li><strong>File:</strong> CPE-Trade-Pro-6.3.0-arm64.dmg</li>
-        <li><strong>Size:</strong> 104,179,193 bytes (99.35 MB)</li>
+        <li><strong>File:</strong> CPE-Trade-Pro-6.5.0-arm64.dmg</li>
+        <li><strong>Size:</strong> 104,154,050 bytes (99.33 MB)</li>
       </ul>
-      <pre><code>9185E05D8390A49E01A951896F42605E851A6047C9F99622FF41D528319C7617</code></pre>
+      <pre><code>0767C899B013019BE807E30A7EC9C3D0700E51689742F6A003D24778A30333A1</code></pre>
 
       <h3>Android (APK)</h3>
       <ul>
-        <li><strong>File:</strong> CPE-Trade-Pro-6.3.2.apk</li>
-        <li><strong>Size:</strong> 1,136,272 bytes (1.08 MB)</li>
+        <li><strong>File:</strong> CPE-Trade-Pro-6.5.0.apk</li>
+        <li><strong>Size:</strong> 1,152,656 bytes (1.10 MB)</li>
       </ul>
-      <pre><code>4EDB38E75D7AE3059D44304B1D6E003BE62B1E08631EA57004C2883372D57A7A</code></pre>
+      <pre><code>3A224E979A3985C4C24F6BE9CB6466EBE81BB7EFA042AC254EA1543ED564A059</code></pre>
 
       <h3>iOS (unsigned IPA)</h3>
       <ul>
-        <li><strong>File:</strong> CPE-Trade-Pro-6.3.0-unsigned.ipa</li>
-        <li><strong>Size:</strong> 1,261,659 bytes (1.20 MB)</li>
+        <li><strong>File:</strong> CPE-Trade-Pro-6.5.0-unsigned.ipa</li>
+        <li><strong>Size:</strong> 1,229,215 bytes (1.17 MB)</li>
       </ul>
-      <pre><code>E5E5AA381FF0F43B2C2E8E2ECA16EDF3943789874DFCC09A7D56539BD0CF56DD</code></pre>
+      <pre><code>C761EAF63257918A543AAE139DE78B356EDFC12E275C7FD909CC0DB1734A15C7</code></pre>
 
       <div class="callout warn">
         <span class="co-ico">⚠️</span>
@@ -162,12 +162,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
       <h2 id="windows">How to check on Windows</h2>
       <p>Open PowerShell (press <strong>Win</strong>, type <em>PowerShell</em>, press Enter), then run this with the path to your downloaded file:</p>
-      <pre><code>Get-FileHash "C:\Users\YourName\Downloads\CPE-Trade-Pro-Setup-6.3.0.exe" -Algorithm SHA256</code></pre>
+      <pre><code>Get-FileHash "C:\Users\YourName\Downloads\CPE-Trade-Pro-Setup-6.5.0.exe" -Algorithm SHA256</code></pre>
       <p>PowerShell prints a <strong>Hash</strong> value. Compare it, letter by letter, with the checksum above. Differences in upper or lower case do not matter.</p>
 
       <h2 id="mac">How to check on macOS or Linux</h2>
       <p>Open <strong>Terminal</strong> and run <code>shasum -a 256</code> (macOS) or <code>sha256sum</code> (Linux) with the path to your file:</p>
-      <pre><code>shasum -a 256 ~/Downloads/CPE-Trade-Pro-6.3.0-arm64.dmg</code></pre>
+      <pre><code>shasum -a 256 ~/Downloads/CPE-Trade-Pro-6.5.0-arm64.dmg</code></pre>
       <p>The long string on the left is the file's fingerprint. It should equal the published value for that file.</p>
 
       <h2 id="mismatch">If the checksum does not match</h2>
