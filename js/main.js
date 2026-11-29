@@ -3,7 +3,7 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.5.0; Android is v6.5.1 with
+   Windows and macOS ship v6.5.0; Android and iOS are v6.5.1 with
    IPv4-first IP detection and a bundled Forex market-hours calendar.
    ------------------------------------------------------------ */
 const DOWNLOADS = {
@@ -11,7 +11,7 @@ const DOWNLOADS = {
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-arm64.dmg",
   android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.1/CPE-Trade-Pro-6.5.1.apk",
-  ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-unsigned.ipa"
+  ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.1/CPE-Trade-Pro-6.5.1-unsigned.ipa"
 };
 
 /* ------------------------------------------------------------
@@ -382,7 +382,7 @@ const INSTALL_GUIDES = {
       "On the iPhone open <strong>Settings → General → VPN &amp; Device Management</strong> and trust the developer profile.",
       "Re-sign every <strong>7 days</strong> with a free Apple ID."
     ],
-    file: "CPE-Trade-Pro-6.5.0-unsigned.ipa"
+    file: "CPE-Trade-Pro-6.5.1-unsigned.ipa"
   }
 };
 
