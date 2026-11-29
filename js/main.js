@@ -1,17 +1,16 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
    CPE Trade Pro — Landing site scripts
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Public download bundle. All platforms ship v6.5.0 — exchange-side
-   stop-loss on every exchange (Spot included), a TP1 +25% stop
-   ratchet and trailing so a reversal closes at the last resting SL.
+   Windows, macOS and iOS ship v6.5.0; Android is v6.5.1 with
+   IPv4-first IP detection and a bundled Forex market-hours calendar.
    ------------------------------------------------------------ */
 const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-Setup-6.5.0.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.1/CPE-Trade-Pro-6.5.1.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-unsigned.ipa"
 };
 
@@ -370,7 +369,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.5.0.apk"
+    file: "CPE-Trade-Pro-6.5.1.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
