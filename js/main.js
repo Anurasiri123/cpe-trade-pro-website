@@ -1,16 +1,16 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
    CPE Trade Pro — Landing site scripts
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows and macOS ship v6.5.0; Android and iOS are v6.5.1 with
-   IPv4-first IP detection and a bundled Forex market-hours calendar.
+   Windows and macOS ship v6.5.0; iOS is v6.5.1; Android is v6.5.2
+   with a fullscreen-chart ANR fix and an OB+BOS confirmation message.
    ------------------------------------------------------------ */
 const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-Setup-6.5.0.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.1/CPE-Trade-Pro-6.5.1.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.2/CPE-Trade-Pro-6.5.2.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.1/CPE-Trade-Pro-6.5.1-unsigned.ipa"
 };
 
@@ -369,7 +369,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.5.1.apk"
+    file: "CPE-Trade-Pro-6.5.2.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
