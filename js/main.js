@@ -1,18 +1,88 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
    CPE Trade Pro — Landing site scripts
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows and macOS ship v6.5.0; iOS is v6.5.1; Android is v6.5.2
-   with a fullscreen-chart ANR fix and an OB+BOS confirmation message.
+   Windows, macOS, iOS and Android all ship v6.6.1.
+   TP-ladder profit protection, hour-of-day volatility filter
+   and breakeven stop lock included in this release.
    ------------------------------------------------------------ */
 const DOWNLOADS = {
-  windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-Setup-6.5.0.exe",
-  macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-x64.dmg",
-  macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.0/CPE-Trade-Pro-6.5.0-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.2/CPE-Trade-Pro-6.5.2.apk",
-  ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.5.1/CPE-Trade-Pro-6.5.1-unsigned.ipa"
+  windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
+  macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
+  macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1.apk",
+  ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
+
+/* ------------------------------------------------------------
+   Seasonal pricing (recurs every year automatically)
+   - Regular:  3 Months = $20, Lifetime = $999
+   - Sale months (January, April, December):
+       3 Months first-month discount => $10, Lifetime = $750
+   - Black Friday (4th Friday of November):
+       3 Months first month FREE, Lifetime = $750
+   ------------------------------------------------------------ */
+const PRICING = {
+  regular: { months3: 20, lifetime: 999, months3Note: "3 months · All markets", lifetimeNote: "Lifetime · Everything" },
+  sale:    { months3: 10, lifetime: 750, months3Note: "3 months · First-month sale", lifetimeNote: "Lifetime · Seasonal price" },
+  black:   { months3: 0,  lifetime: 750, months3Note: "3 months · First month FREE", lifetimeNote: "Lifetime · Black Friday price" }
+};
+
+function getSaleMode(){
+  const now = new Date();
+  const m = now.getMonth(); // 0=Jan ... 11=Dec
+  // Black Friday: 4th Friday of November
+  if(m === 10){
+    const first = new Date(now.getFullYear(), 10, 1);
+    const firstFri = first.getDate() + ((5 - first.getDay() + 7) % 7);
+    const bf = new Date(now.getFullYear(), 10, firstFri + 21);
+    const bfEnd = new Date(now.getFullYear(), 10, bf.getDate() + 4); // Mon after BF
+    if(now >= bf && now <= bfEnd) return "black";
+  }
+  // Sale months: January (0), April (3), December (11)
+  if(m === 0 || m === 3 || m === 11) return "sale";
+  return "regular";
+}
+
+function applySeasonalPricing(){
+  const mode = getSaleMode();
+  const p = PRICING[mode];
+  document.querySelectorAll("[data-plan]").forEach(card => {
+    const plan = card.dataset.plan;
+    const amt = card.querySelector(".price .amt");
+    const sub = card.querySelector(".price-sub");
+    if(!amt) return;
+    if(plan === "trial") return;
+    if(plan === "months3"){
+      amt.textContent = p.months3;
+      if(sub) sub.textContent = p.months3Note;
+      const btn = card.querySelector("a.btn");
+      if(btn){
+        const text = p.months3 === 0 ? "Get 3 Months (1st month FREE)" : `Get 3 Months — $${p.months3}`;
+        btn.textContent = text;
+        btn.href = `https://wa.me/94774940944?text=Hi%2C%20I%20want%20the%203%20Months%20package%20(${encodeURIComponent(p.months3 === 0 ? "first month FREE" : p.months3 + " USDT")})`;
+      }
+    } else if(plan === "lifetime"){
+      amt.textContent = p.lifetime;
+      if(sub) sub.textContent = p.lifetimeNote;
+      const btn = card.querySelector("a.btn");
+      if(btn){
+        btn.textContent = `Get Lifetime — $${p.lifetime}`;
+        btn.href = `https://wa.me/94774940944?text=Hi%2C%20I%20want%20the%20Lifetime%20package%20(${p.lifetime}%20USD)`;
+      }
+    }
+  });
+  // Sale badge
+  const badge = document.getElementById("saleBadge");
+  if(badge){
+    if(mode === "regular"){ badge.style.display = "none"; }
+    else {
+      badge.style.display = "inline-block";
+      badge.textContent = mode === "black" ? "🎉 Black Friday — First month FREE" : "🎉 Seasonal Sale — First month $10";
+    }
+  }
+}
 
 /* ------------------------------------------------------------
    Testimonials — add REAL customer quotes only.
@@ -327,13 +397,13 @@ const INSTALL_GUIDES = {
     intro: "Run the installer, then allow the security warning that Windows shows for unsigned apps.",
     warn: "You may see “Windows protected your PC” (SmartScreen). Click More info → Run anyway — the installer is simply not code-signed.",
     steps: [
-      "Download and run <strong>CPE-Trade-Pro-Setup-6.5.0.exe</strong>.",
+      "Download and run <strong>CPE-Trade-Pro-Setup-6.6.1.exe</strong>.",
       "On the SmartScreen popup click <strong>More info</strong> → <strong>Run anyway</strong>.",
       "Approve the <strong>User Account Control</strong> prompt (<strong>Yes</strong>).",
       "If antivirus blocks it, choose <strong>Allow / Keep</strong> and run the installer again.",
       "Finish the setup and open CPE Trade Pro from the desktop shortcut."
     ],
-    file: "CPE-Trade-Pro-Setup-6.5.0.exe"
+    file: "CPE-Trade-Pro-Setup-6.6.1.exe"
   },
   macX64: {
     title: "Install on macOS (Intel)",
@@ -345,7 +415,7 @@ const INSTALL_GUIDES = {
       "<strong>Right-click (Control-click)</strong> the app → <strong>Open</strong> → <strong>Open</strong> again.",
       "Or use <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>."
     ],
-    file: "CPE-Trade-Pro-6.5.0-x64.dmg"
+    file: "CPE-Trade-Pro-6.6.1-x64.dmg"
   },
   macArm: {
     title: "Install on macOS (Apple Silicon)",
@@ -357,7 +427,7 @@ const INSTALL_GUIDES = {
       "<strong>Right-click (Control-click)</strong> the app → <strong>Open</strong> → <strong>Open</strong> again.",
       "Or use <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>."
     ],
-    file: "CPE-Trade-Pro-6.5.0-arm64.dmg"
+    file: "CPE-Trade-Pro-6.6.1-arm64.dmg"
   },
   android: {
     title: "Install on Android",
@@ -369,7 +439,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.5.2.apk"
+    file: "CPE-Trade-Pro-6.6.1.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
@@ -382,7 +452,7 @@ const INSTALL_GUIDES = {
       "On the iPhone open <strong>Settings → General → VPN &amp; Device Management</strong> and trust the developer profile.",
       "Re-sign every <strong>7 days</strong> with a free Apple ID."
     ],
-    file: "CPE-Trade-Pro-6.5.1-unsigned.ipa"
+    file: "CPE-Trade-Pro-6.6.1-unsigned.ipa"
   }
 };
 
@@ -896,4 +966,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initMarketTicker();
   setYear();
   initReveal();
+  applySeasonalPricing();
 });
