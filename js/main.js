@@ -17,16 +17,16 @@ const DOWNLOADS = {
 
 /* ------------------------------------------------------------
    Seasonal pricing (recurs every year automatically)
-   - Regular:  3 Months = $20, Lifetime = $999
+   - Regular:  1 Month = $20, Lifetime = $999
    - Sale months (January, April, December):
-       3 Months first-month discount => $10, Lifetime = $750
+       1 Month first-month discount => $10, Lifetime = $750
    - Black Friday (4th Friday of November):
-       3 Months first month FREE, Lifetime = $750
+       1 Month first month FREE, Lifetime = $750
    ------------------------------------------------------------ */
 const PRICING = {
-  regular: { months3: 20, lifetime: 999, months3Note: "3 months · All markets", lifetimeNote: "Lifetime · Everything" },
-  sale:    { months3: 10, lifetime: 750, months3Note: "3 months · First-month sale", lifetimeNote: "Lifetime · Seasonal price" },
-  black:   { months3: 0,  lifetime: 750, months3Note: "3 months · First month FREE", lifetimeNote: "Lifetime · Black Friday price" }
+  regular: { month1: 20, lifetime: 999, month1Note: "1 month · All markets", lifetimeNote: "Lifetime · Everything" },
+  sale:    { month1: 10, lifetime: 750, month1Note: "1 month · First-month sale", lifetimeNote: "Lifetime · Seasonal price" },
+  black:   { month1: 0,  lifetime: 750, month1Note: "1 month · First month FREE", lifetimeNote: "Lifetime · Black Friday price" }
 };
 
 function getSaleMode(){
@@ -52,20 +52,42 @@ function applySeasonalPricing(){
     const plan = card.dataset.plan;
     const amt = card.querySelector(".price .amt");
     const sub = card.querySelector(".price-sub");
+    const oldEl = card.querySelector(".price-old");
+    const newEl = card.querySelector(".price-new");
     if(!amt) return;
     if(plan === "trial") return;
-    if(plan === "months3"){
-      amt.textContent = p.months3;
-      if(sub) sub.textContent = p.months3Note;
+    if(plan === "month1"){
+      amt.textContent = p.month1;
+      if(sub) sub.textContent = p.month1Note;
+      // Discount display: in sale/black mode, strike $20 and show discounted price
+      if(mode === "regular"){
+        if(oldEl) oldEl.style.display = "none";
+        if(newEl) newEl.style.display = "none";
+      } else {
+        if(oldEl){ oldEl.textContent = "20"; oldEl.style.display = "inline"; }
+        if(newEl){
+          newEl.textContent = p.month1 === 0 ? "FREE" : `$${p.month1}`;
+          newEl.style.display = "inline";
+        }
+        amt.style.opacity = "0"; // hide the plain amount, show struck + new
+      }
       const btn = card.querySelector("a.btn");
       if(btn){
-        const text = p.months3 === 0 ? "Get 3 Months (1st month FREE)" : `Get 3 Months — $${p.months3}`;
-        btn.textContent = text;
-        btn.href = `https://wa.me/94774940944?text=Hi%2C%20I%20want%20the%203%20Months%20package%20(${encodeURIComponent(p.months3 === 0 ? "first month FREE" : p.months3 + " USDT")})`;
+        const label = p.month1 === 0 ? "Get 1 Month (1st month FREE)" : `Get 1 Month — $${p.month1}`;
+        btn.textContent = label;
+        btn.href = `https://wa.me/94774940944?text=Hi%2C%20I%20want%20the%201%20Month%20package%20(${encodeURIComponent(p.month1 === 0 ? "first month FREE" : p.month1 + " USDT")})`;
       }
     } else if(plan === "lifetime"){
       amt.textContent = p.lifetime;
       if(sub) sub.textContent = p.lifetimeNote;
+      if(mode === "regular"){
+        if(oldEl) oldEl.style.display = "none";
+        if(newEl) newEl.style.display = "none";
+      } else {
+        if(oldEl){ oldEl.textContent = "999"; oldEl.style.display = "inline"; }
+        if(newEl){ newEl.textContent = `$${p.lifetime}`; newEl.style.display = "inline"; }
+        amt.style.opacity = "0";
+      }
       const btn = card.querySelector("a.btn");
       if(btn){
         btn.textContent = `Get Lifetime — $${p.lifetime}`;
@@ -79,7 +101,7 @@ function applySeasonalPricing(){
     if(mode === "regular"){ badge.style.display = "none"; }
     else {
       badge.style.display = "inline-block";
-      badge.textContent = mode === "black" ? "🎉 Black Friday — First month FREE" : "🎉 Seasonal Sale — First month $10";
+      badge.textContent = mode === "black" ? "🎉 Black Friday — First month FREE" : "🎉 Seasonal Sale — First month $10 USDT";
     }
   }
 }
