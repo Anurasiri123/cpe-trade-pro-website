@@ -3,10 +3,9 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.6.4
-   (real Binance account PnL chart above the open positions — spot &amp; futures
-   USD, today's PnL, and a day/week/month/year chart 00:00 → 24:00 that opens
-   bigger on click).
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.6.5
+   (real Binance account PnL chart above the open positions, with an
+   All / Spot / Futures toggle so each market's PnL can be viewed alone).
    TP-ladder profit protection, hour-of-day volatility filter
    and breakeven stop lock are included on every build.
    ------------------------------------------------------------ */
@@ -14,7 +13,7 @@ const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.4/CPE-Trade-Pro-6.6.4.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.5/CPE-Trade-Pro-6.6.5.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -464,7 +463,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.6.4.apk"
+    file: "CPE-Trade-Pro-6.6.5.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
