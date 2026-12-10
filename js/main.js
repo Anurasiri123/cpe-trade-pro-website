@@ -3,10 +3,11 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.6.6
-   (scan hardened so a single failing call never drops the whole scan, and
-   the bottom fast-signal ticker is lifted above the phone's nav bar; plus
-   the real Binance account PnL chart with All / Spot / Futures toggle).
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.6.7
+   (the account PnL chart now renders on the phone from the same real exchange
+   feed as desktop, and the panel label follows the platform you picked instead
+   of being pinned to Binance; plus scan hardening, the lifted fast-signal
+   ticker and the All / Spot / Futures toggle).
    TP-ladder profit protection, hour-of-day volatility filter
    and breakeven stop lock are included on every build.
    ------------------------------------------------------------ */
@@ -14,7 +15,7 @@ const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.6/CPE-Trade-Pro-6.6.6.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.7/CPE-Trade-Pro-6.6.7.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -464,7 +465,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.6.6.apk"
+    file: "CPE-Trade-Pro-6.6.7.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
