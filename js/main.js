@@ -1,27 +1,27 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
    CPE Trade Pro — Landing site scripts
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.6.11
-   (the phone no longer freezes — the paper signal book had grown to several MB
-   and was rewritten on every signal and every 15 s monitor tick; the writes are
-   now coalesced and the book is capped, so Android stops showing "App isn't
-   responding"). 6.6.10 fixed the buy/sell direction engine: it no longer buys
-   the top of a stretched move (extreme-RSI longs are refused and an overbought
-   RSI can no longer "confirm" a long), the daily loss cap now actually sees
-   every exchange-side close, and the day's equity baseline can no longer be
-   seeded from the paper figure (which had produced a phantom day-loss reading).
-   The daily loss cap ($2.50 by default) and a 0.50 USDT per-trade cap remain,
-   and only a HIGHER STRONG "sure" signal can still trade once the cap is hit.
-   TP-ladder profit protection, hour-of-day volatility filter
-   and breakeven stop lock are included on every build.
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.0.
+   6.7.0 ends the "App isn't responding" dialog for good: on the phone the paper
+   signal book is stored through localStorage, and rewriting the multi-MB book
+   froze the WebView UI thread — the mobile book is now capped small, open rows
+   are capped too, and the temp-file + rename write is skipped (one synchronous
+   write instead of two). 6.7.0 also carries 6.6.11's safety work: a SELL into
+   extreme fear (Fear & Greed ≤ 15) or against an up higher-timeframe is
+   hard-blocked (late-short risk), and a winning close is never taken below its
+   round-trip fees. 6.6.10 fixed the buy/sell direction engine, and the daily
+   loss cap ($2.50 by default) plus a 0.50 USDT per-trade cap remain — only a
+   HIGHER STRONG "sure" signal can still trade once the cap is hit. TP-ladder
+   profit protection, hour-of-day volatility filter and breakeven stop lock are
+   included on every build.
    ------------------------------------------------------------ */
 const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.11/CPE-Trade-Pro-6.6.11.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.0/CPE-Trade-Pro-6.7.0.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -471,7 +471,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.6.11.apk"
+    file: "CPE-Trade-Pro-6.7.0.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
