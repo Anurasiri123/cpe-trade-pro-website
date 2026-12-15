@@ -1,10 +1,13 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
    CPE Trade Pro — Landing site scripts
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.0.
-   6.7.0 ends the "App isn't responding" dialog for good: on the phone the paper
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.1.
+   6.7.1 keeps the engine alive with the phone screen off: a foreground service
+   plus a partial wake lock stop Android from freezing the WebView, so signals
+   and auto-trade keep running while the display is off / locked. 6.7.0 ended
+   the "App isn't responding" dialog for good: on the phone the paper
    signal book is stored through localStorage, and rewriting the multi-MB book
    froze the WebView UI thread — the mobile book is now capped small, open rows
    are capped too, and the temp-file + rename write is skipped (one synchronous
@@ -21,7 +24,7 @@ const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.0/CPE-Trade-Pro-6.7.0.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.1/CPE-Trade-Pro-6.7.1.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -471,7 +474,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.7.0.apk"
+    file: "CPE-Trade-Pro-6.7.1.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
