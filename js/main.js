@@ -3,28 +3,31 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.1.
-   6.7.1 keeps the engine alive with the phone screen off: a foreground service
-   plus a partial wake lock stop Android from freezing the WebView, so signals
-   and auto-trade keep running while the display is off / locked. 6.7.0 ended
-   the "App isn't responding" dialog for good: on the phone the paper
-   signal book is stored through localStorage, and rewriting the multi-MB book
-   froze the WebView UI thread — the mobile book is now capped small, open rows
-   are capped too, and the temp-file + rename write is skipped (one synchronous
-   write instead of two). 6.7.0 also carries 6.6.11's safety work: a SELL into
-   extreme fear (Fear & Greed ≤ 15) or against an up higher-timeframe is
-   hard-blocked (late-short risk), and a winning close is never taken below its
-   round-trip fees. 6.6.10 fixed the buy/sell direction engine, and the daily
-   loss cap ($2.50 by default) plus a 0.50 USDT per-trade cap remain — only a
-   HIGHER STRONG "sure" signal can still trade once the cap is hit. TP-ladder
-   profit protection, hour-of-day volatility filter and breakeven stop lock are
-   included on every build.
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.2.
+   6.7.2 fixes stuck "exchange fill pending" limit orders: a limit entry is only
+   placed within 5% of the live price, a resting limit that drifts past it (or
+   waits 12 h unfilled) is auto-cancelled, and each pending row now has its own
+   Cancel button. 6.7.1 keeps the engine alive with the phone screen off: a
+   foreground service plus a partial wake lock stop Android from freezing the
+   WebView, so signals and auto-trade keep running while the display is off /
+   locked. 6.7.0 ended the "App isn't responding" dialog for good: on the phone
+   the paper signal book is stored through localStorage, and rewriting the
+   multi-MB book froze the WebView UI thread — the mobile book is now capped
+   small, open rows are capped too, and the temp-file + rename write is skipped
+   (one synchronous write instead of two). 6.7.0 also carries 6.6.11's safety
+   work: a SELL into extreme fear (Fear & Greed ≤ 15) or against an up
+   higher-timeframe is hard-blocked (late-short risk), and a winning close is
+   never taken below its round-trip fees. 6.6.10 fixed the buy/sell direction
+   engine, and the daily loss cap ($2.50 by default) plus a 0.50 USDT per-trade
+   cap remain — only a HIGHER STRONG "sure" signal can still trade once the cap
+   is hit. TP-ladder profit protection, hour-of-day volatility filter and
+   breakeven stop lock are included on every build.
    ------------------------------------------------------------ */
 const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.1/CPE-Trade-Pro-6.7.1.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.2/CPE-Trade-Pro-6.7.2.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -474,7 +477,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.7.1.apk"
+    file: "CPE-Trade-Pro-6.7.2.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
