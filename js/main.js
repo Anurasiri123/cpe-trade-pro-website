@@ -1,10 +1,20 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿/* ============================================================
    CPE Trade Pro — Landing site scripts
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.2.
-   6.7.2 fixes stuck "exchange fill pending" limit orders: a limit entry is only
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.3.
+   6.7.3 trusts the confirmation gate and lets winners run. Every higher-timeframe
+   confirmation reading down now hard-blocks a long (no buying into a falling
+   market), and the FAST MOVE path is put through the same 15m/30m + BTC gate — a
+   coin whose own confirmations agree may still trade when it decouples from BTC.
+   On the profit side the pre-target TP1-fade close and the peak-giveback close
+   are loosened so a winning trade runs to its target instead of being banked on a
+   normal wobble, while the stop still locks the profit when the market truly
+   turns. The app now asks for the battery-optimization exemption on first launch
+   and re-arms the background engine on resume, so auto-trade keeps running with
+   the phone locked or the screen off.
+   6.7.2 fixed stuck "exchange fill pending" limit orders: a limit entry is only
    placed within 5% of the live price, a resting limit that drifts past it (or
    waits 12 h unfilled) is auto-cancelled, and each pending row now has its own
    Cancel button. 6.7.1 keeps the engine alive with the phone screen off: a
@@ -27,7 +37,7 @@ const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.2/CPE-Trade-Pro-6.7.2.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.3/CPE-Trade-Pro-6.7.3.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -477,7 +487,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.7.2.apk"
+    file: "CPE-Trade-Pro-6.7.3.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
