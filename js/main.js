@@ -3,7 +3,14 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.3.
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.4.
+   6.7.4 closes the last gaps on the phone build. A FAST MOVE signal now needs a
+   real location behind it — a valid support/resistance level or a Bollinger
+   band — before it can be graded STRONG or auto-traded, so a fast spike with no
+   level under it is held back. The Android bundle now also ships the
+   multi-timeframe trend-line and support/resistance overlays, Setup Watch and
+   the journal / hour-of-day edge models the desktop build already has, so every
+   readout on the phone matches the desktop.
    6.7.3 trusts the confirmation gate and lets winners run. Every higher-timeframe
    confirmation reading down now hard-blocks a long (no buying into a falling
    market), and the FAST MOVE path is put through the same 15m/30m + BTC gate — a
@@ -37,7 +44,7 @@ const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.3/CPE-Trade-Pro-6.7.3.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.4/CPE-Trade-Pro-6.7.4.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -487,7 +494,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.7.3.apk"
+    file: "CPE-Trade-Pro-6.7.4.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
