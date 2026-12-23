@@ -3,7 +3,15 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.5.
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.6.
+   6.7.6 locks profit in dollars and stops band-chasing. A Futures winner locks
+   break-even once it is up 1%, then ratchets its stop up in 0.5 USDT rungs
+   (break-even → +0.5 → +1.0 → +1.5 …) and never gives a locked rung back, so a
+   green trade can no longer turn red. A FAST MOVE at a Bollinger band now needs
+   a real RSI-50 cross and at least two confirms instead of a mandatory volume
+   surge, so it no longer buys the upper band or sells the lower band on the
+   touch alone, and the Fibonacci 61.8% golden-ratio level is a partial
+   take-profit rung of its own.
    6.7.5 makes the phone build honest about direction and about risk. Spot trades
    now follow the day chart: a buy needs 15m, 30m, 1H and 4H all reading up plus
    a 1D uptrend, the entry is taken at or near the 1D lower Bollinger band, TP1
@@ -57,7 +65,7 @@ const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.5/CPE-Trade-Pro-6.7.5.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.6/CPE-Trade-Pro-6.7.6.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -507,7 +515,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.7.5.apk"
+    file: "CPE-Trade-Pro-6.7.6.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
