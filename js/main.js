@@ -3,8 +3,21 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.4.
-   6.7.4 closes the last gaps on the phone build. A FAST MOVE signal now needs a
+   Windows, macOS and iOS ship v6.6.1; the Android APK ships v6.7.5.
+   6.7.5 makes the phone build honest about direction and about risk. Spot trades
+   now follow the day chart: a buy needs 15m, 30m, 1H and 4H all reading up plus
+   a 1D uptrend, the entry is taken at or near the 1D lower Bollinger band, TP1
+   is the 1D mid band and TP2 the 1D upper band, buyers have to actually show up
+   (SMC bullish bias, a golden cross or a confirmed 15m/30m trend, a volume burst
+   and a green candle), and at most 10 Spot entries are taken per UTC day; once
+   TP2 is passed a 1D turn down closes the trade. Futures keeps the 30m + 1H
+   direction read, and every early exit — a 1H reversal, a failed support or
+   resistance hold, a wrong entry, a 1D turn — only banks a real profit of at
+   least 0.3% and never closes a red trade. An opt-in Pyramid-on-profit switch
+   (off by default, Futures only) adds one same-side order to a winner that is
+   already up 0.5%, sized 10x the parent's order by default and sharing the
+   parent's locked stop so a reversal closes both at the same price.
+   6.7.4 closed the last gaps on the phone build. A FAST MOVE signal needed a
    real location behind it — a valid support/resistance level or a Bollinger
    band — before it can be graded STRONG or auto-traded, so a fast spike with no
    level under it is held back. The Android bundle now also ships the
@@ -44,7 +57,7 @@ const DOWNLOADS = {
   windows:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-Setup-6.6.1.exe",
   macX64:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-x64.dmg",
   macArm:   "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-arm64.dmg",
-  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.4/CPE-Trade-Pro-6.7.4.apk",
+  android:  "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.7.5/CPE-Trade-Pro-6.7.5.apk",
   ios:      "https://github.com/Anurasiri123/cpe-trade-pro-website/releases/download/v6.6.1/CPE-Trade-Pro-6.6.1-unsigned.ipa"
 };
 
@@ -494,7 +507,7 @@ const INSTALL_GUIDES = {
       "If <strong>Play Protect</strong> says the app is unsafe, tap <strong>More details → Install anyway</strong>.",
       "Tap <strong>Install</strong>, then <strong>Open</strong>."
     ],
-    file: "CPE-Trade-Pro-6.7.4.apk"
+    file: "CPE-Trade-Pro-6.7.5.apk"
   },
   ios: {
     title: "Install on iPhone / iOS",
